@@ -247,11 +247,22 @@ module "hyperfleet_infrastructure" {
 # =============================================================================
 
 # =============================================================================
-# CloudTrail Module (FedRAMP AU-12)
+# CloudTrail Module (FedRAMP AU-12, US regions only)
 # =============================================================================
 
 module "cloudtrail" {
+  count  = startswith(var.region, "us-") ? 1 : 0
   source = "../../modules/cloudtrail"
+
+  cluster_id = var.regional_id
+}
+
+# =============================================================================
+# Backup Module (FedRAMP CP-09)
+# =============================================================================
+
+module "backup" {
+  source = "../../modules/backup"
 
   cluster_id = var.regional_id
 }
