@@ -12,7 +12,8 @@
 data "aws_region" "current" {}
 
 locals {
-  lb_protocol = var.alb_certificate_arn != "" ? "https" : "http"
+  alb_cert_arn = trim(var.alb_certificate_arn, " ")
+  lb_protocol  = local.alb_cert_arn != "" ? "https" : "http"
 }
 
 # -----------------------------------------------------------------------------

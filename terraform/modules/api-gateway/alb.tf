@@ -110,12 +110,12 @@ resource "aws_lb_listener" "platform" {
   load_balancer_arn = aws_lb.platform.arn
 
   # FedRAMP SC-08: Use HTTPS/TLS to encrypt internal ALB traffic
-  port     = var.alb_certificate_arn != "" ? 443 : 80
-  protocol = var.alb_certificate_arn != "" ? "HTTPS" : "HTTP"
+  port     = local.alb_cert_arn != "" ? 443 : 80
+  protocol = local.alb_cert_arn != "" ? "HTTPS" : "HTTP"
 
   # TLS configuration (only when certificate is provided)
-  certificate_arn = var.alb_certificate_arn != "" ? var.alb_certificate_arn : null
-  ssl_policy      = var.alb_certificate_arn != "" ? "ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04" : null
+  certificate_arn = local.alb_cert_arn != "" ? local.alb_cert_arn : null
+  ssl_policy      = local.alb_cert_arn != "" ? "ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04" : null
 
   default_action {
     type             = "forward"
@@ -126,7 +126,7 @@ resource "aws_lb_listener" "platform" {
 # HTTP redirect listener — only created when HTTPS is active
 # Redirects any stray HTTP requests to HTTPS
 resource "aws_lb_listener" "platform_http_redirect" {
-  count             = var.alb_certificate_arn != "" ? 1 : 0
+  count             = local.alb_cert_arn != "" ? 1 : 0
   load_balancer_arn = aws_lb.platform.arn
   port              = 80
   protocol          = "HTTP"

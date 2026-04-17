@@ -288,3 +288,9 @@ variable "thanos_service_account" {
   default     = "thanos-operator"
 }
 
+variable "alb_certificate_arn" {
+  description = "ACM certificate ARN for the internal ALB HTTPS listener (FedRAMP SC-08). Leave empty only during initial bootstrap before a certificate is available."
+  type        = string
+  default     = ""
+}
+
