@@ -115,7 +115,7 @@ resource "aws_lb_listener" "platform" {
 
   # TLS configuration (only when certificate is provided)
   certificate_arn = var.alb_certificate_arn != "" ? var.alb_certificate_arn : null
-  ssl_policy      = var.alb_certificate_arn != "" ? "ELBSecurityPolicy-TLS13-1-2-2021-06" : null
+  ssl_policy      = var.alb_certificate_arn != "" ? "ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04" : null
 
   default_action {
     type             = "forward"
