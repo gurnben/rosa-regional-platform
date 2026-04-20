@@ -40,7 +40,7 @@ data "aws_caller_identity" "current" {}
 
 locals {
   # 35-day RDS backup retention is required for FedRAMP US regions; elsewhere 7 days satisfies CP-09.
-  db_backup_retention_period = startswith(var.region, "us-") ? 35 : 7
+  db_backup_retention_period = local.is_us_region ? 35 : 7
 }
 
 # Call the EKS cluster module for regional cluster infrastructure
