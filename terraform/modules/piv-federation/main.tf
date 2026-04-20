@@ -16,8 +16,7 @@
 #   → AWS IAM Identity Center → AWS IAM role → EKS / API Gateway
 # =============================================================================
 
-data "aws_region" "current" {}
-data "aws_caller_identity" "current" {}
+data "aws_eks_cluster" "main" { name = var.eks_cluster_name }
 
 # =============================================================================
 # IAM Identity Center External IdP SAML Configuration
@@ -79,12 +78,14 @@ resource "aws_iam_role_policy" "piv_operator_eks" {
     Version = "2012-10-17"
     Statement = [
       {
-        Effect = "Allow"
-        Action = [
-          "eks:DescribeCluster",
-          "eks:ListClusters"
-        ]
+        Effect   = "Allow"
+        Action   = ["eks:ListClusters"]
         Resource = "*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["eks:DescribeCluster"]
+        Resource = data.aws_eks_cluster.main.arn
       }
     ]
   })
