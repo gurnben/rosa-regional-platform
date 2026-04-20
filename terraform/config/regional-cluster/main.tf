@@ -254,14 +254,14 @@ module "hyperfleet_infrastructure" {
 # =============================================================================
 
 # =============================================================================
-# CloudTrail Module (FedRAMP AU-12, US regions only)
+# CloudTrail Module (FedRAMP AU-12)
 # =============================================================================
 
 module "cloudtrail" {
-  count  = startswith(var.region, "us-") ? 1 : 0
   source = "../../modules/cloudtrail"
 
-  cluster_id = var.regional_id
+  cluster_id    = var.regional_id
+  force_destroy = var.environment == "ephemeral"
 }
 
 # =============================================================================
